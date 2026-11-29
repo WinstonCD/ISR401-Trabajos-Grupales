@@ -1,24 +1,28 @@
-# 04. Conflictos y resoluciones propuestas
+# 04. Conflictos y resoluciones
 
-**Estado:** escenarios de negociación sugeridos. No se afirma que estos conflictos ya hayan ocurrido. Durante la sesión, conserven únicamente los que realmente se discutan y registren cómo se resolvieron.
+**Estado:** cerrado. Revisado por el grupo CPR el 29/11/2026.
 
-| ID | Posiciones en tensión | Resolución propuesta para debatir | Estado real | Acuerdo final / evidencia |
-|---|---|---|---|---|
-| C01 | El usuario operativo busca inscribirse con pocos pasos; el gerente y auditor requieren acceso controlado. | Mantener autenticación institucional como condición de acceso (R01), procurando que el inicio de sesión no agregue pasos innecesarios. | Pendiente de validar | Completar después de la negociación. |
-| C02 | El usuario desea confirmar rápidamente; el auditor y el desarrollador requieren comprobar prerrequisitos y cupos. | Ejecutar las validaciones antes de confirmar y mostrar una explicación cuando una asignatura no pueda inscribirse (R04). | Pendiente de validar | Completar después de la negociación. |
-| C03 | El área operativa quiere conocer de inmediato si existen bloqueos financieros; el desarrollador puede advertir esfuerzo por integración externa. | Incluir inicialmente consulta del estado disponible (R07), sin ampliar el alcance a procesamiento de pagos en línea salvo que las tarjetas lo exijan. | Pendiente de validar | Completar después de la negociación. |
-| C04 | El usuario valora avisos automáticos; el gerente prioriza el flujo principal y el esfuerzo disponible. | Mantener una consulta del estado dentro del sistema como mínimo y considerar notificaciones automáticas como mejora (R08). | Pendiente de validar | Completar después de la negociación. |
-| C05 | La administración solicita reportes; el gerente y desarrollador buscan terminar primero el proceso de inscripción. | Posponer reportes agregados (R10) a una versión posterior, salvo que el grupo determine que son requisito esencial. | Pendiente de validar | Completar después de la negociación. |
-| C06 | El estudiante quiere un comprobante descargable; el gerente considera suficiente una confirmación inicial en pantalla. | Mantener el comprobante (R09) como Could, revisar su costo real y elevarlo si una política institucional lo exige. | Pendiente de validar | Completar después de la negociación. |
+## Resultado
 
-## Registro de conflictos efectivamente resueltos
+Durante la revisión de la propuesta MoSCoW y de la votación ponderada, los tres integrantes estuvieron de acuerdo con las clasificaciones y puntajes. **No se presentaron desacuerdos entre roles.**
 
-Después de la discusión, eliminen o marquen como no ocurridos los escenarios que no se presentaron. Para cada conflicto real, documenten:
+## Escenarios previstos
 
-- qué roles sostuvieron las posiciones;
-- cuál era el desacuerdo concreto;
-- qué alternativas se consideraron;
-- qué decisión se tomó y por qué;
-- quiénes aceptaron la decisión y qué requisito o prioridad cambió.
+| ID | Tensión prevista | Estado real |
+|---|---|---|
+| C01 | Rapidez de acceso vs. control de acceso (R01) | No ocurrió: se aceptó R01 como Must. |
+| C02 | Confirmación rápida vs. validación de prerrequisitos y cupos (R04) | No ocurrió: se aceptó R04 como Must. |
+| C03 | Consulta de bloqueos financieros vs. esfuerzo de integración (R07) | No ocurrió: se aceptó R07 como Should. |
+| C04 | Notificaciones automáticas vs. foco en el flujo principal (R08) | No ocurrió: se aceptó R08 como Could. |
+| C05 | Reportes administrativos vs. terminar primero la inscripción (R10) | No ocurrió: se aceptó R10 como Won't por ahora. |
+| C06 | Comprobante descargable vs. confirmación en pantalla (R09) | No ocurrió: se aceptó R09 como Could. |
 
-No conviertan una resolución sugerida en un hecho si el grupo no la discutió.
+## Observación metodológica
+
+R03 y R04 (Must) obtuvieron menor puntaje ponderado que R08 y R09 (Could). El grupo no lo trató como conflicto: MoSCoW define el alcance y la votación ponderada orienta la planificación y el riesgo. Detalle en `tablas/03_votacion_ponderada.md`.
+
+## Reflexión del grupo
+
+- **¿Qué criterio generó más discusión?** Ninguno generó desacuerdo; el punto más comentado fue la diferencia entre MoSCoW y el ranking ponderado.
+- **¿Qué ayudó al acuerdo?** La propuesta tenía justificación por requisito y el esfuerzo Must (48,75 %) estaba bajo el límite del 60 %.
+- **¿Qué aprendimos?** Un consenso rápido es más fácil cuando los criterios y la escala se definen antes de puntuar.
