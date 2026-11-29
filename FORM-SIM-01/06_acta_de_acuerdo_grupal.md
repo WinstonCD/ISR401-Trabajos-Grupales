@@ -35,3 +35,20 @@ Esfuerzo total estimado: 80 puntos.
 Esfuerzo Must: 39 puntos.
 Porcentaje Must: 48,75 %.
 ¿Cumple el límite máximo del 60 %?: Sí.
+
+## Votación ponderada final
+
+Pesos: VB 40 %, RT 30 %, ES 30 %. Escala 1–5 (RT y ES inversos: 5 = menor riesgo/esfuerzo). Detalle en `tablas/03_votacion_ponderada.md`.
+
+| ID | VB | RT | ES | Puntaje | Orden |
+|---|---:|---:|---:|---:|---:|
+| R01 | 5 | 4 | 3 | 4,10 | 2 |
+| R02 | 5 | 4 | 4 | 4,40 | 1 |
+| R03 | 5 | 3 | 1 | 3,20 | 8 |
+| R04 | 5 | 2 | 3 | 3,50 | 7 |
+| R05 | 4 | 4 | 3 | 3,70 | 5 |
+| R06 | 3 | 4 | 4 | 3,60 | 6 |
+| R07 | 4 | 2 | 3 | 3,10 | 9 |
+| R08 | 3 | 4 | 5 | 3,90 | 3 |
+| R09 | 2 | 5 | 5 | 3,80 | 4 |
+| R10 | 2 | 3 | 2 | 2,30 | 10 |
