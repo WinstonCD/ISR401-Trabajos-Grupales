@@ -12,9 +12,9 @@
 
 | Integrante | Rol asignado | Participó |
 |---|---|---|
-| Cedeño Avila Winston Damian | Gerente y [segundo rol] | Sí |
-| Paca Pilataza Luis Alberto | [rol de Luis] | Sí |
-| Rivera Suarez Jonathan Javier | [tu rol] | Sí |
+| Cedeño Avila Winston Damian | Gerente y usuario operativo | Sí |
+| Paca Pilataza Luis Alberto | Desarrollador | Sí |
+| Rivera Suarez Jonathan Javier | Auditor | Sí |
 
 ## Acuerdo MoSCoW final
 
