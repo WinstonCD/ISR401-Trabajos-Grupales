@@ -52,3 +52,15 @@ Pesos: VB 40 %, RT 30 %, ES 30 %. Escala 1–5 (RT y ES inversos: 5 = menor ries
 | R08 | 3 | 4 | 5 | 3,90 | 3 |
 | R09 | 2 | 5 | 5 | 3,80 | 4 |
 | R10 | 2 | 3 | 2 | 2,30 | 10 |
+
+## Conflictos reales y resolución
+
+| Conflicto | Roles | Resolución | Motivo |
+|---|---|---|---|
+| No se presentaron conflictos | Todos los roles | Se aceptó la propuesta MoSCoW y la votación ponderada | Consenso de los tres integrantes |
+
+## Cierre
+
+- Decisiones pendientes: ninguna.
+- Responsable de actualizar los archivos: Rivera Suarez Jonathan Javier (conflictos y acta).
+- Observaciones: ver `conflictos/04_conflictos_y_resoluciones.md`.
