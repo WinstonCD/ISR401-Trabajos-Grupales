@@ -1,10 +1,12 @@
+# 06. Acta de negociación y acuerdos del grupo CPR
+
 ## Datos de la sesión
 
 - Fecha: 29/11/2026
-- Hora de inicio y fin: [ej. 18:30 – 18:50]
+- Hora de inicio y fin: 18:40 – 19:00
 - Lugar / modalidad: Virtual (grupo de WhatsApp y repositorio GitHub)
 - Sistema analizado: Inscripciones universitarias
-- Tarjetas oficiales utilizadas: [nombre/versión de las tarjetas del docente]
+- Tarjetas oficiales utilizadas: Tarjetas de roles entregadas por el docente
 
 ## Participantes y roles
 
