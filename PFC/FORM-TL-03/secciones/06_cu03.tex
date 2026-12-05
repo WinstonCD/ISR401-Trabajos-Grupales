@@ -6,27 +6,34 @@
 \label{tab:cu03}
 \begin{tabularx}{\textwidth}{@{}L{3.6cm}Y@{}}
 \toprule
-\textbf{ID y nombre} & CU-03: \pendiente{nombre}\\
-\textbf{Actor principal} & \pendiente{actor}\\
-\textbf{Actores secundarios} & \pendiente{actores o «Ninguno»}\\
-\textbf{Requisitos relacionados} & \pendiente{RF-xx}\\
-\textbf{Descripción} & \pendiente{descripción breve}\\
-\textbf{Precondiciones} & \pendiente{precondiciones}\\
+\textbf{ID y nombre} & CU-03: Solicitar recomendación de productos con IA\\
+\textbf{Actor principal} & Vendedor\\
+\textbf{Actores secundarios} & Motor de IA externo (integración sujeta a contrato confirmado según RI-01)\\
+\textbf{Requisitos relacionados} & RF-06, RI-01, RT-01 (necesidad N-03; caso de validación V-05)\\
+\textbf{Descripción} & Permite al vendedor solicitar al módulo de recomendación sugerencias de productos eléctricos del catálogo a partir de los criterios técnicos de la necesidad del comprador, mostrando especificaciones y una advertencia obligatoria de verificación técnica sin sustituir la decisión humana.\\
+\textbf{Precondiciones} & El vendedor ha iniciado sesión con una cuenta autorizada; el catálogo contiene productos registrados con sus especificaciones técnicas y disponibilidad consultables.\\
 \midrule
 \textbf{Flujo principal} &
 \begin{enumerate}[nosep,leftmargin=*,before=\vspace{-\baselineskip}]
-\item \pendiente{paso}
-\item \pendiente{paso}
-\item \pendiente{paso}
-\item \pendiente{paso}
-\item \pendiente{paso}
+\item El vendedor selecciona la opción de recomendación asistida e introduce los criterios técnicos o el producto de referencia de la solicitud del comprador.
+\item El sistema valida que existan criterios de consulta e identifica en el catálogo los productos candidatos con sus identificadores y especificaciones técnicas.
+\item El sistema envía al motor de IA externo únicamente identificadores de productos y criterios técnicos conforme al contrato acordado, sin incluir nombres ni datos de identificación de clientes (RI-01).
+\item El motor de IA externo devuelve las sugerencias de productos relevantes junto con el sustento técnico asociado.
+\item El sistema presenta al vendedor la lista de productos recomendados vinculados al catálogo vigente, con sus especificaciones y una advertencia visible que exige verificación técnica humana (RF-06, RT-01).
+\item El vendedor revisa las sugerencias y decide incorporar un producto a la consulta o venta en curso, o continuar de manera manual.
 \end{enumerate}\\
 \midrule
-\textbf{Flujos alternativos} & \pendiente{FA-1 (paso n): condición y pasos}\\
-\textbf{Excepciones} & \pendiente{E-1 (paso n): condición y pasos}\\
+\textbf{Flujos alternativos} &
+\textbf{FA-1 (paso 6):} El vendedor descarta todas las recomendaciones mostradas; el sistema cierra el panel de sugerencias sin modificar el catálogo ni la operación en curso y devuelve el control al flujo manual.\par
+\textbf{FA-2 (paso 6):} El vendedor ajusta o amplía los criterios técnicos de búsqueda y solicita una nueva recomendación; el caso de uso retorna al paso 2.\\
+\textbf{Excepciones} &
+\textbf{E-1 (paso 2):} No existen productos candidatos en el catálogo para los criterios ingresados; el sistema informa la ausencia de coincidencias y permite reformular la consulta o buscar manualmente.\par
+\textbf{E-2 (paso 3 o 4):} El motor de IA externo no está disponible, supera el tiempo de espera o devuelve una respuesta inválida; el sistema registra el incidente sin exponer datos sensibles, informa la indisponibilidad al vendedor y permite continuar la atención sin bloquear el registro de ventas.\\
 \midrule
-\textbf{Postcondiciones} & \pendiente{postcondiciones}\\
-\textbf{Relaciones} & \pendiente{include/extend o «Ninguna»}\\
+\textbf{Postcondiciones} &
+\textbf{Éxito:} El vendedor dispone de sugerencias trazables a productos del catálogo con sus especificaciones y advertencia de verificación técnica; ninguna sugerencia confirma automáticamente una venta ni declara aptitud eléctrica certificada (RT-01).\par
+\textbf{Fallo o descarte:} No se altera el catálogo ni se registra venta alguna, y el vendedor puede continuar manualmente.\\
+\textbf{Relaciones} & Extiende (\emph{«extend»}) la consulta de catálogo o la preparación de venta cuando el vendedor solicita apoyo de recomendación técnica.\\
 \bottomrule
 \end{tabularx}
 \end{table}
