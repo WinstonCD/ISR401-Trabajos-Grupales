@@ -2,11 +2,15 @@
 \section{Historias de usuario equivalentes}
 
 \subsection{HU-01, equivalente a CU-02}
-\textbf{Como} \pendiente{rol}, \textbf{quiero} \pendiente{acción} \textbf{para} \pendiente{beneficio}.
+\textbf{Como} cajero del establecimiento eléctrico, \textbf{quiero} registrar una venta con los productos y cantidades solicitados, validando las existencias y guardando la venta junto con todos sus detalles como una sola operación, \textbf{para} mantener registros completos y evitar ventas con cantidades superiores al stock disponible.
 
 \noindent\textbf{Criterios de aceptación:}
 \begin{itemize}[nosep]
-\item \pendiente{criterio}
+\item Cuando la cantidad solicitada de un producto supere las existencias disponibles, el sistema impide confirmar la venta e informa la cantidad disponible; no se guarda la operación (RF-02).
+\item Cuando las cantidades solicitadas estén dentro de las existencias disponibles y el cajero confirme la operación, el sistema registra una fila de VENTA y todas las filas de DETALLE\_VENTA correspondientes (RF-03).
+\item Si ocurre un error al guardar cualquiera de los detalles, el sistema revierte la operación completa y no deja una venta sin sus líneas ni detalles sin una venta asociada (RF-03).
+\item Antes de confirmar, el cajero puede corregir las cantidades o retirar productos del detalle de la venta.
+\item Si el cajero cancela el registro antes de confirmar, el sistema no guarda la venta ni sus detalles.
 \end{itemize}
 
 \subsection{HU-02, equivalente a CU-03}

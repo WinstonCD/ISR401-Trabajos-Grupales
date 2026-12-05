@@ -6,27 +6,36 @@
 \label{tab:cu02}
 \begin{tabularx}{\textwidth}{@{}L{3.6cm}Y@{}}
 \toprule
-\textbf{ID y nombre} & CU-02: \pendiente{nombre}\\
-\textbf{Actor principal} & \pendiente{actor}\\
-\textbf{Actores secundarios} & \pendiente{actores o «Ninguno»}\\
-\textbf{Requisitos relacionados} & \pendiente{RF-xx}\\
-\textbf{Descripción} & \pendiente{descripción breve}\\
-\textbf{Precondiciones} & \pendiente{precondiciones}\\
+\textbf{ID y nombre} & CU-02: Registrar venta\\
+\textbf{Actor principal} & Cajero\\
+\textbf{Actores secundarios} & Ninguno\\
+\textbf{Requisitos relacionados} & RF-02 y RF-03\\
+\textbf{Descripción} & Permite al cajero registrar una venta con sus productos y cantidades, verificando que las cantidades solicitadas no superen las existencias disponibles y guardando la venta junto con todas sus líneas como una única operación.\\
+\textbf{Precondiciones} & El cajero ha iniciado sesión y tiene acceso a la función de registro de ventas; los productos que se desean vender se encuentran registrados en el catálogo y sus existencias están disponibles para consulta.\\
 \midrule
 \textbf{Flujo principal} &
 \begin{enumerate}[nosep,leftmargin=*,before=\vspace{-\baselineskip}]
-\item \pendiente{paso}
-\item \pendiente{paso}
-\item \pendiente{paso}
-\item \pendiente{paso}
-\item \pendiente{paso}
+\item El cajero selecciona la opción para registrar una nueva venta.
+\item El sistema habilita el formulario de venta y permite agregar productos y sus cantidades.
+\item El cajero busca y selecciona los productos que solicita el comprador e indica la cantidad de cada uno.
+\item El sistema consulta las existencias disponibles y valida que ninguna cantidad solicitada supere el stock correspondiente.
+\item El sistema presenta el detalle de los productos y las cantidades para que el cajero revise la operación.
+\item El cajero confirma el registro de la venta.
+\item El sistema guarda el registro de VENTA y todas sus filas de DETALLE\_VENTA dentro de una misma transacción.
+\item El sistema confirma al cajero que la venta fue registrada correctamente.
 \end{enumerate}\\
 \midrule
-\textbf{Flujos alternativos} & \pendiente{FA-1 (paso n): condición y pasos}\\
-\textbf{Excepciones} & \pendiente{E-1 (paso n): condición y pasos}\\
+\textbf{Flujos alternativos} &
+\textbf{FA-1 (paso 3):} El cajero modifica la cantidad o elimina un producto del detalle; el sistema actualiza el detalle mostrado y vuelve a validar las existencias antes de continuar.\par
+\textbf{FA-2 (paso 5):} El cajero decide no continuar con la operación; el sistema cancela el registro en curso y no guarda la venta ni sus detalles.\\
+\textbf{Excepciones} &
+\textbf{E-1 (paso 4):} La cantidad solicitada de uno o más productos supera las existencias disponibles; el sistema impide continuar con la confirmación, informa la cantidad disponible y permite corregir el detalle. No se guarda la venta (RF-02).\par
+\textbf{E-2 (paso 7):} Ocurre un error al guardar la venta o cualquiera de sus detalles; el sistema revierte la transacción completa, de modo que no queda una venta sin sus líneas ni líneas sin una venta asociada, e informa al cajero que el registro no pudo completarse (RF-03).\\
 \midrule
-\textbf{Postcondiciones} & \pendiente{postcondiciones}\\
-\textbf{Relaciones} & \pendiente{include/extend o «Ninguna»}\\
+\textbf{Postcondiciones} &
+\textbf{Éxito:} Existe un registro de VENTA asociado a todas las filas correspondientes de DETALLE\_VENTA.\par
+\textbf{Fallo o cancelación:} No se conserva una venta parcial ni detalles huérfanos; el cajero puede corregir la información e intentar nuevamente.\\
+\textbf{Relaciones} & Ninguna relación \emph{include} o \emph{extend} definida para este caso de uso.\\
 \bottomrule
 \end{tabularx}
 \end{table}
