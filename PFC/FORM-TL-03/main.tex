@@ -1,0 +1,42 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[spanish,es-tabla]{babel}
+\usepackage{lmodern}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{csquotes}
+\usepackage{booktabs,tabularx,array}
+\usepackage{enumitem}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{xcolor}
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
+\usepackage[backend=biber,style=ieee,sorting=none]{biblatex}
+\addbibresource{referencias.bib}
+
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+% Marca de contenido pendiente: antes de entregar no debe quedar ninguna
+\newcommand{\pendiente}[1]{\textcolor{red}{[#1]}}
+
+\title{Taller de casos de uso del PFC en herramienta CASE\\
+\large FORM-TL-03 · Ingeniería de Requerimientos (ISR-401)}
+\author{Cedeño Avila Winston Damian \and Paca Pilataza Luis Alberto \and Rivera Suarez Jonathan Javier}
+\date{Universidad Técnica Estatal de Quevedo · Software · 4.º «B»\\
+Fecha límite de entrega: sábado 5 de diciembre de 2026, 23:59}
+
+\begin{document}
+\maketitle
+
+\input{secciones/01_introduccion}
+\input{secciones/02_actores}
+\input{secciones/03_diagrama}
+\input{secciones/04_cu01}
+\input{secciones/05_cu02}
+\input{secciones/06_cu03}
+\input{secciones/07_historias}
+\input{secciones/08_declaracion_ia}
+
+\printbibliography[title={Referencias}]
+\end{document}
