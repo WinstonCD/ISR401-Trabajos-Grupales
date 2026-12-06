@@ -1,41 +1,44 @@
 % Responsable: Winston
+% Trazabilidad: ISR401-CPR, GA/PE-02/main.tex, requisitos candidatos.
 \section{Especificación de CU-02}
 \begin{table}[H]
 \centering
+\small
 \caption{Especificación de CU-02}
 \label{tab:cu02}
 \begin{tabularx}{\textwidth}{@{}L{3.6cm}Y@{}}
 \toprule
 \textbf{ID y nombre} & CU-02: Registrar venta\\
-\textbf{Actor principal} & Cajero\\
-\textbf{Actores secundarios} & Ninguno\\
-\textbf{Requisitos relacionados} & RF-02 y RF-03\\
-\textbf{Descripción} & Permite al cajero registrar una venta con sus productos y cantidades, verificando que las cantidades solicitadas no superen las existencias disponibles y guardando la venta junto con todas sus líneas como una única operación.\\
-\textbf{Precondiciones} & El cajero ha iniciado sesión y tiene acceso a la función de registro de ventas; los productos que se desean vender se encuentran registrados en el catálogo y sus existencias están disponibles para consulta.\\
+\textbf{Actor principal} & Vendedor (asesor de ventas)\\
+\textbf{Actores secundarios} & Sistema de facturación electrónica existente\\
+\textbf{Requisitos relacionados} & RQ-01, RQ-09 y RQ-11 (GA-PE-02, E-01).\\
+\textbf{Descripción} & Permite al vendedor registrar una venta con los productos y cantidades solicitados, consultar las existencias en percha y bodega, utilizar el sistema de facturación existente y mantener actualizado el stock del catálogo.\\
+\textbf{Precondiciones} & El vendedor tiene acceso al registro de ventas; los productos están registrados en el catálogo y la integración con el sistema de facturación está configurada.\\
 \midrule
 \textbf{Flujo principal} &
 \begin{enumerate}[nosep,leftmargin=*,before=\vspace{-\baselineskip}]
-\item El cajero selecciona la opción para registrar una nueva venta.
-\item El sistema habilita el formulario de venta y permite agregar productos y sus cantidades.
-\item El cajero busca y selecciona los productos que solicita el comprador e indica la cantidad de cada uno.
-\item El sistema consulta las existencias disponibles y valida que ninguna cantidad solicitada supere el stock correspondiente.
-\item El sistema presenta el detalle de los productos y las cantidades para que el cajero revise la operación.
-\item El cajero confirma el registro de la venta.
-\item El sistema guarda el registro de VENTA y todas sus filas de DETALLE\_VENTA dentro de una misma transacción.
-\item El sistema confirma al cajero que la venta fue registrada correctamente.
+\item El vendedor inicia el registro de una nueva venta.
+\item El sistema muestra el formulario de venta.
+\item El vendedor selecciona los productos e indica las cantidades solicitadas.
+\item El sistema consulta y muestra las existencias en percha y bodega (RQ-01).
+\item El vendedor revisa el detalle y confirma la venta si hay unidades suficientes.
+\item El sistema procesa el registro de la venta mediante la integración con el sistema de facturación existente (RQ-11).
+\item Al registrarse la venta, el sistema actualiza en tiempo real el stock mostrado en el catálogo (RQ-09).
+\item El sistema informa al vendedor que la venta se registró correctamente.
 \end{enumerate}\\
 \midrule
 \textbf{Flujos alternativos} &
-\textbf{FA-1 (paso 3):} El cajero modifica la cantidad o elimina un producto del detalle; el sistema actualiza el detalle mostrado y vuelve a validar las existencias antes de continuar.\par
-\textbf{FA-2 (paso 5):} El cajero decide no continuar con la operación; el sistema cancela el registro en curso y no guarda la venta ni sus detalles.\\
+\textbf{FA-1 (paso 4):} Si las unidades disponibles son insuficientes, el sistema informa las existencias; el vendedor corrige las cantidades o retira el producto y retorna al paso 3.\par
+\textbf{FA-2 (paso 5):} El vendedor cancela la operación antes de confirmarla; el sistema cierra el registro sin descontar existencias.\\
 \textbf{Excepciones} &
-\textbf{E-1 (paso 4):} La cantidad solicitada de uno o más productos supera las existencias disponibles; el sistema impide continuar con la confirmación, informa la cantidad disponible y permite corregir el detalle. No se guarda la venta (RF-02).\par
-\textbf{E-2 (paso 7):} Ocurre un error al guardar la venta o cualquiera de sus detalles; el sistema revierte la transacción completa, de modo que no queda una venta sin sus líneas ni líneas sin una venta asociada, e informa al cajero que el registro no pudo completarse (RF-03).\\
+\textbf{E-1 (paso 4):} Si no es posible consultar el stock, el sistema informa el error y no permite confirmar la venta hasta comprobar la disponibilidad.\par
+\textbf{E-2 (paso 6):} Si falla la integración o no se recibe confirmación del registro, el sistema informa la incidencia y no presenta la venta como exitosa; el vendedor verifica el estado antes de reintentar.\par
+\textbf{E-3 (paso 7):} Si la venta se registra pero la actualización de existencias falla, el sistema informa la incidencia y no induce al vendedor a repetir la venta; se verifica y recupera la sincronización.\\
 \midrule
 \textbf{Postcondiciones} &
-\textbf{Éxito:} Existe un registro de VENTA asociado a todas las filas correspondientes de DETALLE\_VENTA.\par
-\textbf{Fallo o cancelación:} No se conserva una venta parcial ni detalles huérfanos; el cajero puede corregir la información e intentar nuevamente.\\
-\textbf{Relaciones} & Ninguna relación \emph{include} o \emph{extend} definida para este caso de uso.\\
+\textbf{Éxito:} La venta queda registrada con el sistema de facturación existente y el catálogo muestra las existencias actualizadas.\par
+\textbf{Fallo o cancelación:} Si no se registra la venta, no se descuentan existencias ni se comunica éxito.\\
+\textbf{Relaciones} & Incluye (\emph{«include»}) el CU Consultar stock, porque se requiere verificar la disponibilidad antes del cierre de cada venta.\\
 \bottomrule
 \end{tabularx}
 \end{table}

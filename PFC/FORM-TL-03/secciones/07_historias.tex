@@ -2,15 +2,15 @@
 \section{Historias de usuario equivalentes}
 
 \subsection{HU-01, equivalente a CU-02}
-\textbf{Como} cajero del establecimiento eléctrico, \textbf{quiero} registrar una venta con los productos y cantidades solicitados, validando las existencias y guardando la venta junto con todos sus detalles como una sola operación, \textbf{para} mantener registros completos y evitar ventas con cantidades superiores al stock disponible.
+\textbf{Como} vendedor de AGROMACON S.A., \textbf{quiero} registrar las ventas consultando las existencias y utilizando el sistema de facturación existente, \textbf{para} atender al cliente sin ofrecer cantidades no disponibles y mantener actualizado el stock del catálogo.
 
 \noindent\textbf{Criterios de aceptación:}
 \begin{itemize}[nosep]
-\item Cuando la cantidad solicitada de un producto supere las existencias disponibles, el sistema impide confirmar la venta e informa la cantidad disponible; no se guarda la operación (RF-02).
-\item Cuando las cantidades solicitadas estén dentro de las existencias disponibles y el cajero confirme la operación, el sistema registra una fila de VENTA y todas las filas de DETALLE\_VENTA correspondientes (RF-03).
-\item Si ocurre un error al guardar cualquiera de los detalles, el sistema revierte la operación completa y no deja una venta sin sus líneas ni detalles sin una venta asociada (RF-03).
-\item Antes de confirmar, el cajero puede corregir las cantidades o retirar productos del detalle de la venta.
-\item Si el cajero cancela el registro antes de confirmar, el sistema no guarda la venta ni sus detalles.
+\item Al seleccionar un producto, el sistema muestra sus unidades disponibles en percha y bodega (RQ-01).
+\item Si la cantidad solicitada supera las unidades disponibles, el sistema informa el faltante y permite corregir el detalle antes de confirmar la venta (RQ-01; flujo propuesto).
+\item Al confirmar una venta válida, el sistema realiza el registro mediante la integración con el sistema de facturación electrónica existente, sin reemplazarlo (RQ-11).
+\item Una vez registrada la venta, el stock mostrado en el catálogo se actualiza en tiempo real (RQ-09).
+\item Si se cancela la operación antes de confirmar o no se logra registrar la venta, no se informa éxito ni se descuentan existencias por una venta no registrada. Si la venta ya fue registrada y falla la actualización del stock, se informa la incidencia sin volver a registrar la venta.
 \end{itemize}
 
 \subsection{HU-02, equivalente a CU-03}
