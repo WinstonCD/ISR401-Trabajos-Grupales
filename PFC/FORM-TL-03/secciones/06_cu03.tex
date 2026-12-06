@@ -6,34 +6,34 @@
 \label{tab:cu03}
 \begin{tabularx}{\textwidth}{@{}L{3.6cm}Y@{}}
 \toprule
-\textbf{ID y nombre} & CU-03: Solicitar recomendación de productos con IA\\
+\textbf{ID y nombre} & CU-03: Sugerir productos equivalentes cuando no hay stock\\
 \textbf{Actor principal} & Vendedor\\
-\textbf{Actores secundarios} & Motor de IA externo (integración sujeta a contrato confirmado según RI-01)\\
-\textbf{Requisitos relacionados} & RF-06, RI-01, RT-01 (necesidad N-03; caso de validación V-05)\\
-\textbf{Descripción} & Permite al vendedor solicitar al módulo de recomendación sugerencias de productos eléctricos del catálogo a partir de los criterios técnicos de la necesidad del comprador, mostrando especificaciones y una advertencia obligatoria de verificación técnica sin sustituir la decisión humana.\\
-\textbf{Precondiciones} & El vendedor ha iniciado sesión con una cuenta autorizada; el catálogo contiene productos registrados con sus especificaciones técnicas y disponibilidad consultables.\\
+\textbf{Actores secundarios} & Motor de IA externo (apoyo para recomendación, sujeto a integración confirmada)\\
+\textbf{Requisitos relacionados} & RQ-16\\
+\textbf{Descripción} & Permite al vendedor obtener sugerencias de productos equivalentes con existencias disponibles cuando un producto consultado en AGROMACON S.A. no tiene stock, comparando sus características de material, medida y uso y mostrando sus diferencias para confirmación humana (RQ-16).\\
+\textbf{Precondiciones} & El vendedor ha iniciado sesión en el sistema; durante la consulta de stock se ha detectado que el producto solicitado no tiene existencias disponibles; el catálogo cuenta con productos registrados con características (material, medida y uso) y stock consultables.\\
 \midrule
 \textbf{Flujo principal} &
 \begin{enumerate}[nosep,leftmargin=*,before=\vspace{-\baselineskip}]
-\item El vendedor selecciona la opción de recomendación asistida e introduce los criterios técnicos o el producto de referencia de la solicitud del comprador.
-\item El sistema valida que existan criterios de consulta e identifica en el catálogo los productos candidatos con sus identificadores y especificaciones técnicas.
-\item El sistema envía al motor de IA externo únicamente identificadores de productos y criterios técnicos conforme al contrato acordado, sin incluir nombres ni datos de identificación de clientes (RI-01).
-\item El motor de IA externo devuelve las sugerencias de productos relevantes junto con el sustento técnico asociado.
-\item El sistema presenta al vendedor la lista de productos recomendados vinculados al catálogo vigente, con sus especificaciones y una advertencia visible que exige verificación técnica humana (RF-06, RT-01).
-\item El vendedor revisa las sugerencias y decide incorporar un producto a la consulta o venta en curso, o continuar de manera manual.
+\item Al detectarse que el producto consultado no tiene stock disponible, el sistema mantiene visible su estado no disponible y ofrece al vendedor la opción de consultar productos equivalentes.
+\item El vendedor solicita la sugerencia de equivalentes para el artículo sin stock.
+\item El sistema filtra en el catálogo los productos candidatos con existencias disponibles que comparten características pertinentes de material, medida y uso (RQ-16).
+\item El sistema evalúa los candidatos mediante el módulo de recomendación (con apoyo del motor de IA externo, sin enviar datos personales de clientes) para identificar las alternativas más pertinentes.
+\item El sistema muestra al vendedor la lista de productos equivalentes con stock disponible, indicando material, medida, uso, diferencias frente al artículo original y un aviso visible de verificación técnica.
+\item El vendedor revisa las alternativas sugeridas y confirma cuál desea ofrecer al cliente o continuar la atención de forma manual.
 \end{enumerate}\\
 \midrule
 \textbf{Flujos alternativos} &
-\textbf{FA-1 (paso 6):} El vendedor descarta todas las recomendaciones mostradas; el sistema cierra el panel de sugerencias sin modificar el catálogo ni la operación en curso y devuelve el control al flujo manual.\par
-\textbf{FA-2 (paso 6):} El vendedor ajusta o amplía los criterios técnicos de búsqueda y solicita una nueva recomendación; el caso de uso retorna al paso 2.\\
+\textbf{FA-1 (paso 6):} El vendedor descarta todas las alternativas sugeridas; el sistema cierra la lista de equivalentes, mantiene el estado sin stock del artículo original y devuelve el control al vendedor.\par
+\textbf{FA-2 (paso 6):} El vendedor ajusta los criterios de material, medida o uso para afinar la búsqueda de equivalentes; el caso de uso retorna al paso 3.\\
 \textbf{Excepciones} &
-\textbf{E-1 (paso 2):} No existen productos candidatos en el catálogo para los criterios ingresados; el sistema informa la ausencia de coincidencias y permite reformular la consulta o buscar manualmente.\par
-\textbf{E-2 (paso 3 o 4):} El motor de IA externo no está disponible, supera el tiempo de espera o devuelve una respuesta inválida; el sistema registra el incidente sin exponer datos sensibles, informa la indisponibilidad al vendedor y permite continuar la atención sin bloquear el registro de ventas.\\
+\textbf{E-1 (paso 3):} No existen productos equivalentes con existencias disponibles para las características del artículo solicitado; el sistema informa que no hay alternativas en stock y mantiene visible el estado no disponible del producto original.\par
+\textbf{E-2 (paso 4):} El motor de IA externo no responde o devuelve un error; el sistema informa la indisponibilidad del servicio sin bloquear la atención y permite buscar alternativas manualmente en el catálogo.\\
 \midrule
 \textbf{Postcondiciones} &
-\textbf{Éxito:} El vendedor dispone de sugerencias trazables a productos del catálogo con sus especificaciones y advertencia de verificación técnica; ninguna sugerencia confirma automáticamente una venta ni declara aptitud eléctrica certificada (RT-01).\par
-\textbf{Fallo o descarte:} No se altera el catálogo ni se registra venta alguna, y el vendedor puede continuar manualmente.\\
-\textbf{Relaciones} & Extiende (\emph{«extend»}) la consulta de catálogo o la preparación de venta cuando el vendedor solicita apoyo de recomendación técnica.\\
+\textbf{Éxito:} El vendedor dispone de productos equivalentes con stock disponible, sus características (material, medida y uso) y diferencias visibles, confirmados manualmente antes de ofrecerse; el módulo no confirma ventas automáticamente ni sustituye la verificación técnica.\par
+\textbf{Fallo o descarte:} El producto original permanece marcado sin stock, no se altera el inventario ni se registra venta alguna.\\
+\textbf{Relaciones} & Extiende (\emph{«extend»}) al CU Consultar stock cuando el producto consultado no tiene stock disponible.\\
 \bottomrule
 \end{tabularx}
 \end{table}

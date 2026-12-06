@@ -14,13 +14,13 @@
 \end{itemize}
 
 \subsection{HU-02, equivalente a CU-03}
-\textbf{Como} vendedor del establecimiento eléctrico, \textbf{quiero} solicitar recomendaciones de productos del catálogo según los criterios técnicos de la consulta del comprador \textbf{para} evaluar alternativas pertinentes y revisables sin sustituir mi verificación técnica.
+\textbf{Como} vendedor de AGROMACON S.A., \textbf{quiero} recibir sugerencias de productos equivalentes con stock disponible según material, medida y uso cuando un artículo consultado no tiene existencias, \textbf{para} ofrecer alternativas pertinentes al cliente tras verificar sus diferencias técnicas.
 
 \noindent\textbf{Criterios de aceptación:}
 \begin{itemize}[nosep]
-\item Cuando existan productos candidatos en el catálogo, cada sugerencia muestra el producto vinculado, sus especificaciones técnicas disponibles y una advertencia visible de verificación técnica obligatoria (RF-06).
-\item El vendedor puede revisar y descartar cualquier sugerencia sin afectar el flujo normal de consulta o venta (RF-06, V-05).
-\item El intercambio con el motor de IA externo transmite únicamente identificadores de productos y criterios técnicos previstos en el contrato aprobado, sin nombres ni identificaciones de clientes (RI-01).
-\item El módulo de recomendación nunca finaliza ni confirma una venta de forma automática ni declara un producto como eléctricamente apto sin revisión de un usuario autorizado (RT-01).
-\item Si no existen productos candidatos o el motor de IA externo no responde, el sistema informa la situación de manera clara y permite continuar la atención manualmente.
+\item Cuando un producto consultado no tiene stock, el sistema mantiene visible su estado no disponible y sugiere productos equivalentes con existencias según sus características de material, medida y uso (RQ-16).
+\item Cada alternativa sugerida muestra su stock disponible, especificaciones técnicas y diferencias respecto al producto original, solicitando confirmación del vendedor antes de ofrecerla como equivalente (RQ-16).
+\item El vendedor puede descartar cualquier alternativa sugerida sin modificar el inventario ni afectar el flujo manual de consulta o venta.
+\item El módulo de sugerencias nunca confirma ni registra una venta automáticamente ni declara aptitud técnica sin revisión del vendedor.
+\item Si no existen productos equivalentes con stock disponible o el motor de IA externo no responde, el sistema informa la situación de forma clara y permite continuar la búsqueda manualmente.
 \end{itemize}
